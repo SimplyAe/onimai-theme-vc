@@ -1,0 +1,222 @@
+/**
+ * @name Anime Pink Dream
+ * @author Antigravity
+ * @version 1.0.0
+ * @description A soft and dreamy Discord theme inspired by anime aesthetics with pink, blue, and cream tones based on ClearVision
+ * @source https://github.com/ClearVision/ClearVision-v7
+ * @invite dHaSxn3
+ */
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/*                      IMPORT CLEARVISION BASE                        */
+/* ═══════════════════════════════════════════════════════════════════ */
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/*                         ANIME PINK THEME SETTINGS                   */
+/* ═══════════════════════════════════════════════════════════════════ */
+:root {
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                          ACCENT COLORS                            */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --main-color: #f5a1c4;
+    /* main accent color (soft pink) [default: #2780e6] */
+    --hover-color: #f285b5;
+    /* hover accent color (deeper pink) [default: #1e63b3] */
+    --success-color: #89d4e8;
+    /* positive accent color (light blue) [default: #43b581] */
+    --danger-color: #f58e8e;
+    /* danger accent color (soft red-pink) [default: #982929] */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                         STATUS COLORS                             */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --online-color: #89d4e8;
+    /* online status (light blue) [default: #43b581] */
+    --idle-color: #faa61a;
+    /* idle status [default: #faa61a] */
+    --dnd-color: #f58e8e;
+    /* dnd status (soft pink-red) [default: #982929] */
+    --streaming-color: #d89ef5;
+    /* streaming status (light purple) [default: #593695] */
+    --offline-color: #c4b5bd;
+    /* offline/invisible (muted pink-gray) [default: #808080] */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                       BACKGROUND IMAGE                            */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --background-shading-percent: 60%;
+    /* app background shading amount [default: 100%] */
+    --background-image: url('https://raw.githubusercontent.com/SimplyAe/OniTheme/main/1554755-final.jpeg');
+    /* anime background image from GitHub */
+    --background-position: center;
+    /* background position [default: center] */
+    --background-size: cover;
+    /* background size [default: cover] */
+    --background-attachment: fixed;
+    /* background attachment [default: fixed] */
+    --background-filter: blur(12px) brightness(0.35) saturate(1.2);
+    /* blur, darken, and boost saturation [default: saturate(calc(var(--saturation-factor, 1) * 1))] */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                     USER POPOUT BACKGROUND                        */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --user-popout-image: var(--background-image);
+    /* user popout background */
+    --user-popout-position: var(--background-position);
+    --user-popout-size: var(--background-size);
+    --user-popout-attachment: var(--background-attachment);
+    --user-popout-filter: var(--background-filter);
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                      USER MODAL BACKGROUND                        */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --user-modal-image: var(--background-image);
+    /* user modal background */
+    --user-modal-position: var(--background-position);
+    --user-modal-size: var(--background-size);
+    --user-modal-attachment: var(--background-attachment);
+    --user-modal-filter: var(--background-filter);
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                            HOME ICON                              */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --home-icon: url(https://clearvision.github.io/icons/discord.svg);
+    /* home button icon */
+    --home-size: cover;
+    /* home icon size [default: cover] */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                              FONTS                                */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --main-font: "Inter", "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* main font */
+    --code-font: "Fira Code", Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+    /* code font */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                         CHANNEL COLORS                            */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --channel-normal: var(--interactive-normal);
+    /* normal channel text */
+    --channel-muted: var(--interactive-muted);
+    /* muted channel text */
+    --channel-hover: var(--interactive-hover);
+    /* hovered channel text */
+    --channel-selected: var(--interactive-active);
+    /* selected channel text */
+    --channel-selected-bg: var(--main-color);
+    /* selected channel background (pink) */
+    --channel-unread: var(--main-color);
+    /* unread channel text (pink) */
+    --channel-unread-hover: var(--hover-color);
+    /* unread channel hover */
+
+    /* ═════════════════════════════════════════════════════════════════ */
+    /*                        ACCESSIBILITY                              */
+    /* ═════════════════════════════════════════════════════════════════ */
+    --focus-color: var(--main-color);
+    /* outline when pressing TAB */
+}
+
+/* ═════════════════════════════════════════════════════════════════ */
+/*                     THEME SPECIFIC SHADING                         */
+/* ═════════════════════════════════════════════════════════════════ */
+
+/* LIGHT THEME - Soft pink tinted backgrounds */
+:is(.theme-light, .theme-dark .theme-light) {
+    --background-shading: rgba(252, 245, 248, 0.75);
+    /* light pink tint [default: rgba(252, 252, 252, 0.3)] */
+    --card-shading: rgba(252, 245, 248, 0.65);
+    /* light pink card tint */
+    --popout-shading: rgba(252, 245, 248, 0.85);
+    /* light pink popout */
+    --modal-shading: rgba(252, 245, 248, 0.75);
+    /* light pink modal */
+    --input-shading: rgba(245, 161, 196, 0.15);
+    /* soft pink input tint */
+    --normal-text: #4a3845;
+    /* dark pink-gray text */
+    --muted-text: #8a7580;
+    /* muted pink-gray text */
+}
+
+/* DARK THEME - Transparent with pink undertones */
+:is(.theme-dark, .theme-light .theme-dark) {
+    --background-shading: rgba(30, 20, 25, 0.5);
+    /* dark with pink undertone [default: rgba(0, 0, 0, 0.4)] */
+    --card-shading: rgba(30, 20, 25, 0.35);
+    /* darker card */
+    --popout-shading: rgba(30, 20, 25, 0.7);
+    /* darker popout */
+    --modal-shading: rgba(30, 20, 25, 0.55);
+    /* darker modal */
+    --input-shading: rgba(245, 161, 196, 0.08);
+    /* subtle pink input */
+    --normal-text: #f5e5ef;
+    /* light pink-white text */
+    --muted-text: #c4b5bd;
+    /* muted pink-gray text */
+}
+
+/* DARKER THEME - More transparent for background visibility */
+:is(.theme-darker, .theme-light .theme-darker) {
+    --background-shading: rgba(20, 15, 18, 0.6);
+    /* very dark with pink [default: rgba(0, 0, 0, 0.6)] */
+    --card-shading: rgba(20, 15, 18, 0.45);
+    /* darker card */
+    --popout-shading: rgba(20, 15, 18, 0.75);
+    /* darker popout */
+    --modal-shading: rgba(20, 15, 18, 0.65);
+    /* darker modal */
+    --input-shading: rgba(245, 161, 196, 0.08);
+    /* subtle pink input */
+    --normal-text: #fbf5f8;
+    /* very light pink-white */
+    --muted-text: #a89199;
+    /* muted pink-gray */
+}
+
+/* MIDNIGHT THEME - Maximum transparency for background */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+    --background-shading: rgba(15, 10, 13, 0.7);
+    /* almost black with pink [default: rgba(0, 0, 0, 0.8)] */
+    --card-shading: rgba(15, 10, 13, 0.55);
+    /* very dark card */
+    --popout-shading: rgba(15, 10, 13, 0.85);
+    /* very dark popout */
+    --modal-shading: rgba(15, 10, 13, 0.75);
+    /* very dark modal */
+    --input-shading: rgba(245, 161, 196, 0.08);
+    /* subtle pink input */
+    --normal-text: #f5eff2;
+    /* light pink-white */
+    --muted-text: #998991;
+    /* muted pink-gray */
+}
+
+/* ═════════════════════════════════════════════════════════════════ */
+/*                    CUSTOM ANIME ENHANCEMENTS                       */
+/* ═════════════════════════════════════════════════════════════════ */
+
+/* Add subtle glow to user avatars */
+.avatar_f8bc8e {
+    box-shadow: 0 0 10px rgba(245, 161, 196, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.avatar_f8bc8e:hover {
+    box-shadow: 0 0 15px rgba(245, 161, 196, 0.5);
+}
+
+/* Enhance button glow effects */
+.lookFilled_dd4f85.colorBrand_dd4f85:hover {
+    box-shadow: 0 4px 20px rgba(245, 161, 196, 0.4);
+}
+
+/* Make unread badges more prominent */
+.numberBadge_df8943 {
+    background: linear-gradient(135deg, #f5a1c4 0%, #f285b5 100%);
+    box-shadow: 0 0 10px rgba(245, 161, 196, 0.6);
+}
